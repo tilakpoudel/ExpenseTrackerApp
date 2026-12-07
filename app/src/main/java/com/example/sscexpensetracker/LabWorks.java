@@ -55,11 +55,12 @@ public class LabWorks extends AppCompatActivity {
                 });
             }
 
-            // Unit 5 CTA: Fragments & Dialogs Demo
+            // Unit 5 CTA: Fragments & Dialogs Demo (Lab 6 & 7)
             Button btnOpenUnit5 = findViewById(R.id.btnOpenUnit5);
             if (btnOpenUnit5 != null) {
                 btnOpenUnit5.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab06/ & lab07/", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(LabWorks.this, FragmentDialogDemoActivity.class);
+                    startActivity(intent);
                 });
             }
 
@@ -67,7 +68,8 @@ public class LabWorks extends AppCompatActivity {
             Button btnOpenUnit6 = findViewById(R.id.btnOpenUnit6);
             if (btnOpenUnit6 != null) {
                 btnOpenUnit6.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab08/ExpenseAdapter.java", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(LabWorks.this, LifecycleDemoActivity.class);
+                    startActivity(intent);
                 });
             }
 
@@ -75,7 +77,8 @@ public class LabWorks extends AppCompatActivity {
             Button btnOpenUnit7 = findViewById(R.id.btnOpenUnit7);
             if (btnOpenUnit7 != null) {
                 btnOpenUnit7.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab09/ & lab10/", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(LabWorks.this, LifecycleDemoActivity.class);
+                    startActivity(intent);
                 });
             }
 

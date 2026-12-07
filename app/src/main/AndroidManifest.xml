@@ -63,6 +63,13 @@
             android:parentActivityName=".LifecycleDemoActivity"
             android:label="Intent Result Screen" />
 
+        <!-- Unit 5: Fragments & Dialogs Demo Activity -->
+        <activity
+            android:name=".FragmentDialogDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="Fragments &amp; Dialogs Demo" />
+
     </application>
 
 </manifest>
