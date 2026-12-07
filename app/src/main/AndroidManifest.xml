@@ -70,6 +70,13 @@
             android:parentActivityName=".LabWorks"
             android:label="Fragments &amp; Dialogs Demo" />
 
+        <!-- Unit 5: Menus Demo Activity (Options, Context, Popup) -->
+        <activity
+            android:name=".MenuDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="Menus Demo" />
+
         <!-- Practice Task & Hints Activity -->
         <activity
             android:name=".PracticeTaskActivity"

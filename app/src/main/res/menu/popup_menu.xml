@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/pop_date"
+        android:title="Sort by Date" />
+    <item
+        android:id="@+id/pop_amount"
+        android:title="Sort by Amount" />
+    <item
+        android:id="@+id/pop_category"
+        android:title="Sort by Category" />
+</menu>
