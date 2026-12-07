@@ -10,13 +10,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background_light"
+    android:clipToPadding="false"
+    android:padding="20dp"
     android:fillViewport="true"
     tools:context=".AddExpenseActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:layout_height="wrap_content">
 
         <!-- Lab Title -->
         <TextView
@@ -31,12 +32,23 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Notification Container for Custom Notification Fragment -->
+        <FrameLayout
+            android:id="@+id/notificationContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLab3Title" />
+
         <!-- Form Card Container -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardForm"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="24dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
@@ -45,7 +57,7 @@
             app:strokeWidth="1dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvLab3Title"
+            app:layout_constraintTop_toBottomOf="@id/notificationContainer"
             app:layout_constraintBottom_toTopOf="@id/btnSaveExpense">
 
             <LinearLayout
@@ -114,9 +126,7 @@
                     android:layout_marginBottom="16dp"
                     android:autofillHints="postalAddress" />
 
-                <!--
-                    Spinner (Dropdown) for Category selection (Lab 3)
-                -->
+                <!-- Spinner (Dropdown) for Category selection -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -134,9 +144,7 @@
                     android:backgroundTint="@color/background_light"
                     android:layout_marginBottom="16dp" />
 
-                <!--
-                    RadioGroup & RadioButtons for Payment Method (Lab 3)
-                -->
+                <!-- RadioGroup & RadioButtons for Payment Method -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -176,9 +184,7 @@
                         android:textColor="@color/text_dark" />
                 </RadioGroup>
 
-                <!--
-                    CheckBox for Recurring Expense (Lab 3)
-                -->
+                <!-- CheckBox for Recurring Expense -->
                 <CheckBox
                     android:id="@+id/cbRecurring"
                     android:layout_width="match_parent"

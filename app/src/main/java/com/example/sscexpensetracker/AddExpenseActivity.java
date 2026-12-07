@@ -13,11 +13,13 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * Lab 3: Unit 3 - Advanced Widgets (Spinner, RadioButton, CheckBox) & Event Handling.
- * AddExpenseActivity manages the enhanced expense form with return back button support.
+ * AddExpenseActivity manages the enhanced expense form.
+ * Demonstrates confirmation popup modal (AlertDialog) before saving,
+ * and displaying the reusable CustomNotificationFragment banner upon success.
  */
 public class AddExpenseActivity extends AppCompatActivity {
 
@@ -32,13 +34,12 @@ public class AddExpenseActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         
         try {
-            // Inflate XML layout for Lab 3 (activity_add_expense.xml inside ScrollView)
             setContentView(R.layout.activity_add_expense);
 
             // Enable Action Bar Back Return Button
             if (getSupportActionBar() != null) {
                 getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-                getSupportActionBar().setTitle("Expense Tracker Form");
+                getSupportActionBar().setTitle("Add Expense Form");
             }
 
             // Bind UI widgets by their IDs
@@ -49,12 +50,10 @@ public class AddExpenseActivity extends AppCompatActivity {
             cbRecurring = findViewById(R.id.cbRecurring);
             Button btnSaveExpense = findViewById(R.id.btnSaveExpense);
 
-            // Setup Spinner Adapter using string-array resource
             setupCategorySpinner();
 
-            // Set up event handling for the Save button
             if (btnSaveExpense != null) {
-                btnSaveExpense.setOnClickListener(v -> validateAndSaveExpense());
+                btnSaveExpense.setOnClickListener(v -> validateAndShowConfirmation());
             }
 
         } catch (Exception e) {
@@ -62,9 +61,6 @@ public class AddExpenseActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Populates the Category Spinner with items from arrays.xml using an ArrayAdapter.
-     */
     private void setupCategorySpinner() {
         if (spinnerCategory != null) {
             ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
@@ -78,21 +74,19 @@ public class AddExpenseActivity extends AppCompatActivity {
     }
 
     /**
-     * Validates user input from all form widgets (EditText, Spinner, RadioGroup, CheckBox)
-     * and processes saving the expense.
+     * Validates input fields and shows a confirmation popup modal (AlertDialog)
+     * before finalizing saving.
      */
-    private void validateAndSaveExpense() {
+    private void validateAndShowConfirmation() {
         String title = etExpenseTitle.getText().toString().trim();
         String amountStr = etExpenseAmount.getText().toString().trim();
         String category = spinnerCategory != null ? spinnerCategory.getSelectedItem().toString() : "";
 
-        // 1. Validate empty text fields
         if (TextUtils.isEmpty(title) || TextUtils.isEmpty(amountStr)) {
             Toast.makeText(this, R.string.error_empty_fields, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // 2. Validate Spinner selection (index 0 is "Select Category")
         if (spinnerCategory == null || spinnerCategory.getSelectedItemPosition() == 0) {
             Toast.makeText(this, R.string.error_select_category, Toast.LENGTH_SHORT).show();
             return;
@@ -100,55 +94,74 @@ public class AddExpenseActivity extends AppCompatActivity {
 
         try {
             double amount = Double.parseDouble(amountStr);
-
             if (amount <= 0) {
                 Toast.makeText(this, R.string.error_invalid_amount, Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            // 3. Get Selected Payment Method from RadioGroup
             String paymentMethod = "Cash";
             if (rgPaymentMethod != null && rgPaymentMethod.getCheckedRadioButtonId() != -1) {
-                RadioButton selectedRadioButton = findViewById(rgPaymentMethod.getCheckedRadioButtonId());
-                if (selectedRadioButton != null) {
-                    paymentMethod = selectedRadioButton.getText().toString();
-                }
+                RadioButton rb = findViewById(rgPaymentMethod.getCheckedRadioButtonId());
+                if (rb != null) paymentMethod = rb.getText().toString();
             }
 
-            // 4. Get CheckBox state for recurring expense
             boolean isRecurring = cbRecurring != null && cbRecurring.isChecked();
 
-            // Build summary message
-            String successMessage = getString(R.string.success_expense_saved) + "\n" +
-                    "Title: " + title + "\n" +
-                    "Amount: $" + amount + "\n" +
-                    "Category: " + category + "\n" +
-                    "Payment: " + paymentMethod + "\n" +
-                    "Recurring: " + (isRecurring ? "Yes" : "No");
-
-            Toast.makeText(this, successMessage, Toast.LENGTH_LONG).show();
-
-            // Reset form fields
-            etExpenseTitle.setText("");
-            etExpenseAmount.setText("");
-            spinnerCategory.setSelection(0);
-            if (rgPaymentMethod != null) {
-                rgPaymentMethod.check(R.id.rbCash);
-            }
-            if (cbRecurring != null) {
-                cbRecurring.setChecked(false);
-            }
+            // Show Confirmation Popup Modal (AlertDialog)
+            showConfirmationModal(title, amount, category, paymentMethod, isRecurring);
 
         } catch (NumberFormatException e) {
             Toast.makeText(this, R.string.error_invalid_amount, Toast.LENGTH_SHORT).show();
         }
     }
 
+    /**
+     * Displays a confirmation dialog showing user-entered data before saving.
+     */
+    private void showConfirmationModal(String title, double amount, String category, String paymentMethod, boolean isRecurring) {
+        String message = "Title: " + title + "\n" +
+                "Amount: $" + amount + "\n" +
+                "Category: " + category + "\n" +
+                "Payment: " + paymentMethod + "\n" +
+                "Recurring: " + (isRecurring ? "Yes" : "No");
+
+        new AlertDialog.Builder(this)
+                .setTitle("Confirm Expense Entry")
+                .setMessage(message)
+                .setPositiveButton("Confirm & Save", (dialog, which) -> {
+                    saveExpenseAndShowNotification(title, amount);
+                })
+                .setNegativeButton("Edit", null)
+                .show();
+    }
+
+    /**
+     * Finalizes saving and displays the reusable CustomNotificationFragment banner.
+     */
+    private void saveExpenseAndShowNotification(String title, double amount) {
+        // Display Custom Notification Fragment Banner
+        CustomNotificationFragment notificationFragment = new CustomNotificationFragment();
+        notificationFragment.setNotificationContent(
+                "Success! Expense Saved",
+                "Successfully added \"" + title + "\" ($" + amount + ")"
+        );
+
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.notificationContainer, notificationFragment)
+                .commit();
+
+        // Reset form fields
+        etExpenseTitle.setText("");
+        etExpenseAmount.setText("");
+        spinnerCategory.setSelection(0);
+        if (rgPaymentMethod != null) rgPaymentMethod.check(R.id.rbCash);
+        if (cbRecurring != null) cbRecurring.setChecked(false);
+    }
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        // Handle Action Bar Up/Back button click
         if (item.getItemId() == android.R.id.home) {
-            finish(); // Return back to previous activity
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
