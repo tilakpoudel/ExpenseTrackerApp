@@ -70,6 +70,13 @@
             android:parentActivityName=".LabWorks"
             android:label="Fragments &amp; Dialogs Demo" />
 
+        <!-- Practice Task & Hints Activity -->
+        <activity
+            android:name=".PracticeTaskActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="Practice Exercise &amp; Hints" />
+
     </application>
 
 </manifest>

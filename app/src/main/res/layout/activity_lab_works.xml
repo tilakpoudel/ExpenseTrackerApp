@@ -55,14 +55,30 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnOpenUnit2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="Open Lab 1 (Setup)"
-                    android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenUnit2"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Open Lab 1"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/primary_green"
+                        android:layout_marginEnd="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPracticeUnit2"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Practice Task"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -97,14 +113,30 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnOpenUnit3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="Open Lab 2 &amp; 3 (Form)"
-                    android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenUnit3"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Open Form"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/primary_green"
+                        android:layout_marginEnd="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPracticeUnit3"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Practice Task"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -139,14 +171,30 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnOpenUnit4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="View Lifecycle Demo"
-                    android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenUnit4"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Lifecycle Demo"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/primary_green"
+                        android:layout_marginEnd="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPracticeUnit4"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Practice Task"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -181,14 +229,30 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnOpenUnit5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="View Fragments &amp; Dialogs"
-                    android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenUnit5"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Fragments Demo"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/primary_green"
+                        android:layout_marginEnd="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPracticeUnit5"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Practice Task"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -223,14 +287,30 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnOpenUnit6"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="View RecyclerView Demo"
-                    android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenUnit6"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="RecyclerView Demo"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/primary_green"
+                        android:layout_marginEnd="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPracticeUnit6"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Practice Task"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -265,14 +345,30 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnOpenUnit7"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="View SQLite &amp; API Demo"
-                    android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenUnit7"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="SQLite &amp; API Demo"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/primary_green"
+                        android:layout_marginEnd="8dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPracticeUnit7"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Practice Task"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
