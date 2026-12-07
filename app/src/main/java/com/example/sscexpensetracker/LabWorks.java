@@ -83,10 +83,10 @@ public class LabWorks extends AppCompatActivity {
                         "Hint 1: Use FragmentTransaction.replace() to switch fragments.\nHint 2: Inflate custom XML layouts using LayoutInflater for custom dialogs."));
             }
 
-            // Unit 6 CTA
+            // Unit 6 CTA: RecyclerView Demo
             Button btnOpenUnit6 = findViewById(R.id.btnOpenUnit6);
             if (btnOpenUnit6 != null) {
-                btnOpenUnit6.setOnClickListener(v -> Toast.makeText(this, "Ref: lab_reference/lab08/ExpenseAdapter.java", Toast.LENGTH_SHORT).show());
+                btnOpenUnit6.setOnClickListener(v -> startActivity(new Intent(this, RecyclerViewDemoActivity.class)));
             }
             Button btnPracticeUnit6 = findViewById(R.id.btnPracticeUnit6);
             if (btnPracticeUnit6 != null) {

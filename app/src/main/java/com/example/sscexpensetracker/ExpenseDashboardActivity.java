@@ -11,8 +11,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 /**
  * ExpenseDashboardActivity serves as the full scaffold dashboard for the Expense Tracker app.
- * It provides UI placeholders and feature cards for Add Expense, RecyclerView List/Table,
- * Filters, Google Maps, and Data Export, which will be implemented progressively across labs.
  */
 public class ExpenseDashboardActivity extends AppCompatActivity {
 
@@ -38,11 +36,12 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 });
             }
 
-            // 2. View List / Table Action (Lab 8 Scaffold)
+            // 2. View List / Table Action -> Opens RecyclerViewDemoActivity (Unit 6)
             Button btnViewListAction = findViewById(R.id.btnViewListAction);
             if (btnViewListAction != null) {
                 btnViewListAction.setOnClickListener(v -> {
-                    Toast.makeText(this, "Lab 8 Scaffold: RecyclerView Expense List & Table view.", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(ExpenseDashboardActivity.this, RecyclerViewDemoActivity.class);
+                    startActivity(intent);
                 });
             }
 

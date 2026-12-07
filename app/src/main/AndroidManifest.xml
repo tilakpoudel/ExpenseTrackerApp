@@ -77,6 +77,13 @@
             android:parentActivityName=".LabWorks"
             android:label="Menus Demo" />
 
+        <!-- Unit 6: RecyclerView Demo Activity -->
+        <activity
+            android:name=".RecyclerViewDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="RecyclerView List Demo" />
+
         <!-- Practice Task & Hints Activity -->
         <activity
             android:name=".PracticeTaskActivity"
