@@ -49,6 +49,20 @@
             android:parentActivityName=".ProjectsActivity"
             android:label="@string/title_dashboard" />
 
+        <!-- Unit 4 & 5: Lifecycle & Intent Demo Activity -->
+        <activity
+            android:name=".LifecycleDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="Lifecycle &amp; Intents Demo" />
+
+        <!-- Lifecycle Result Activity -->
+        <activity
+            android:name=".LifecycleResultActivity"
+            android:exported="false"
+            android:parentActivityName=".LifecycleDemoActivity"
+            android:label="Intent Result Screen" />
+
     </application>
 
 </manifest>

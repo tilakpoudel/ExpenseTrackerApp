@@ -46,11 +46,12 @@ public class LabWorks extends AppCompatActivity {
                 });
             }
 
-            // Unit 4 CTA: Lifecycle Demo
+            // Unit 4 CTA: Lifecycle & Intent Demo (Lab 4 & 5)
             Button btnOpenUnit4 = findViewById(R.id.btnOpenUnit4);
             if (btnOpenUnit4 != null) {
                 btnOpenUnit4.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab04/LifecycleActivity.java", Toast.LENGTH_LONG).show();
+                    Intent intent = new Intent(LabWorks.this, LifecycleDemoActivity.class);
+                    startActivity(intent);
                 });
             }
 
@@ -58,7 +59,7 @@ public class LabWorks extends AppCompatActivity {
             Button btnOpenUnit5 = findViewById(R.id.btnOpenUnit5);
             if (btnOpenUnit5 != null) {
                 btnOpenUnit5.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab06/ & lab07/", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "Ref: lab_reference/lab06/ & lab07/", Toast.LENGTH_SHORT).show();
                 });
             }
 
@@ -66,7 +67,7 @@ public class LabWorks extends AppCompatActivity {
             Button btnOpenUnit6 = findViewById(R.id.btnOpenUnit6);
             if (btnOpenUnit6 != null) {
                 btnOpenUnit6.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab08/ExpenseAdapter.java", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "Ref: lab_reference/lab08/ExpenseAdapter.java", Toast.LENGTH_SHORT).show();
                 });
             }
 
@@ -74,7 +75,7 @@ public class LabWorks extends AppCompatActivity {
             Button btnOpenUnit7 = findViewById(R.id.btnOpenUnit7);
             if (btnOpenUnit7 != null) {
                 btnOpenUnit7.setOnClickListener(v -> {
-                    Toast.makeText(this, "Ref: lab_reference/lab09/ & lab10/", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "Ref: lab_reference/lab09/ & lab10/", Toast.LENGTH_SHORT).show();
                 });
             }
 
