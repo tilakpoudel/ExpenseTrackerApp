@@ -64,11 +64,18 @@ public class LabWorks extends AppCompatActivity {
                         "Hint 1: Use intent.putExtra(\"KEY\", value) to pass data.\nHint 2: Use registerForActivityResult() to handle return results."));
             }
 
-            // Unit 5 CTA
+            // Unit 5 CTA: Fragments Demo
             Button btnOpenUnit5 = findViewById(R.id.btnOpenUnit5);
             if (btnOpenUnit5 != null) {
                 btnOpenUnit5.setOnClickListener(v -> startActivity(new Intent(this, FragmentDialogDemoActivity.class)));
             }
+
+            // Unit 5 CTA: Menus Demo
+            Button btnOpenMenuDemo = findViewById(R.id.btnOpenMenuDemo);
+            if (btnOpenMenuDemo != null) {
+                btnOpenMenuDemo.setOnClickListener(v -> startActivity(new Intent(this, MenuDemoActivity.class)));
+            }
+
             Button btnPracticeUnit5 = findViewById(R.id.btnPracticeUnit5);
             if (btnPracticeUnit5 != null) {
                 btnPracticeUnit5.setOnClickListener(v -> openPractice("Unit 5: Fragments & Dialogs",
