@@ -12,49 +12,53 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="100dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:text="Unit 4: Activity Lifecycle &amp; Intents"
             android:textColor="@color/primary_green_dark"
             android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textStyle="bold" />
 
         <!-- Lifecycle Status Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
-            app:cardBackgroundColor="@color/card_background"
             app:strokeColor="@color/primary_green"
             app:strokeWidth="1dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="20dp">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:text="🔄 Live Activity Lifecycle Log"
                     android:textColor="@color/accent_teal"
                     android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/tvLifecycleLog"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="4dp"
                     android:text="Lifecycle state will appear here..."
                     android:textColor="@color/text_dark"
-                    android:textSize="14sp"
-                    android:fontFamily="monospace"
-                    android:lineSpacingExtra="4dp" />
+                    android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -63,40 +67,44 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
-            app:cardBackgroundColor="@color/card_background"
             app:strokeColor="@color/primary_green"
             app:strokeWidth="1dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="20dp">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:text="🚀 Pass Data via Intent (Lab 5)"
                     android:textColor="@color/accent_teal"
                     android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
+                    android:textStyle="bold" />
+
                 <EditText
                     android:id="@+id/etIntentData"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:hint="Enter test message or expense title"
-                    android:inputType="text"
                     android:layout_marginBottom="16dp"
-                    android:autofillHints="name" />
+                    android:autofillHints="name"
+                    android:hint="Enter test message or expense title"
+                    android:inputType="text" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPassIntentData"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:text="Send via Explicit Intent"
                     android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
+                    app:backgroundTint="@color/primary_green"
+                    app:cornerRadius="8dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
