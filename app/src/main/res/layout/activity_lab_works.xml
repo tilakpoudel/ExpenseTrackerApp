@@ -355,40 +355,62 @@
                     android:textSize="14sp"
                     android:lineSpacingExtra="4dp"
                     android:layout_marginBottom="16dp" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnOpenUnit7"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:text="SQLite CRUD"
-                        android:textSize="11sp"
-                        app:cornerRadius="8dp"
-                        app:backgroundTint="@color/primary_green"
-                        android:layout_marginEnd="4dp" />
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnOpenApiDemo"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:text="API &amp; JSON"
-                        android:textSize="11sp"
-                        app:cornerRadius="8dp"
-                        app:backgroundTint="@color/accent_teal"
-                        android:layout_marginEnd="4dp" />
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnPracticeUnit7"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:text="Task"
-                        android:textSize="11sp"
-                        app:cornerRadius="8dp"
-                        app:backgroundTint="@color/primary_green_dark" />
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOpenUnit7"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="SQLite CRUD"
+                            android:textSize="11sp"
+                            app:cornerRadius="8dp"
+                            app:backgroundTint="@color/primary_green"
+                            android:layout_marginEnd="4dp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOpenApiDemo"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="API &amp; JSON"
+                            android:textSize="11sp"
+                            app:cornerRadius="8dp"
+                            app:backgroundTint="@color/accent_teal" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOpenApiCrud"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="API CRUD List"
+                            android:textSize="11sp"
+                            app:cornerRadius="8dp"
+                            app:backgroundTint="@color/primary_green_dark"
+                            android:layout_marginEnd="4dp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPracticeUnit7"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="Task"
+                            android:textSize="11sp"
+                            app:cornerRadius="8dp"
+                            app:backgroundTint="@color/accent_teal" />
+                    </LinearLayout>
                 </LinearLayout>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

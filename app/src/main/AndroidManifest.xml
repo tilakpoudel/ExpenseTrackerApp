@@ -101,6 +101,13 @@
             android:parentActivityName=".LabWorks"
             android:label="REST API &amp; JSON CRUD Demo" />
 
+        <!-- Unit 7: External Free API Resource CRUD Activity -->
+        <activity
+            android:name=".ApiResourceCrudActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="External Free API CRUD List" />
+
         <!-- Practice Task & Hints Activity -->
         <activity
             android:name=".PracticeTaskActivity"

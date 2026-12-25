@@ -107,6 +107,12 @@ public class LabWorks extends AppCompatActivity {
                 btnOpenApiDemo.setOnClickListener(v -> startActivity(new Intent(this, ApiCrudDemoActivity.class)));
             }
 
+            // Unit 7 CTA: API Resource CRUD Demo
+            Button btnOpenApiCrud = findViewById(R.id.btnOpenApiCrud);
+            if (btnOpenApiCrud != null) {
+                btnOpenApiCrud.setOnClickListener(v -> startActivity(new Intent(this, ApiResourceCrudActivity.class)));
+            }
+
             Button btnPracticeUnit7 = findViewById(R.id.btnPracticeUnit7);
             if (btnPracticeUnit7 != null) {
                 btnPracticeUnit7.setOnClickListener(v -> openPractice("Unit 7: Database, API & Publishing",
