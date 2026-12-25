@@ -113,6 +113,12 @@ public class LabWorks extends AppCompatActivity {
                 btnOpenApiCrud.setOnClickListener(v -> startActivity(new Intent(this, ApiResourceCrudActivity.class)));
             }
 
+            // Unit 7 CTA: Google Maps Demo
+            Button btnOpenGoogleMaps = findViewById(R.id.btnOpenGoogleMaps);
+            if (btnOpenGoogleMaps != null) {
+                btnOpenGoogleMaps.setOnClickListener(v -> startActivity(new Intent(this, GoogleMapsDemoActivity.class)));
+            }
+
             Button btnPracticeUnit7 = findViewById(R.id.btnPracticeUnit7);
             if (btnPracticeUnit7 != null) {
                 btnPracticeUnit7.setOnClickListener(v -> openPractice("Unit 7: Database, API & Publishing",
