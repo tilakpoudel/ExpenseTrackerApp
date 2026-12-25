@@ -24,7 +24,7 @@ import java.util.Locale;
 
 /**
  * SQLiteCrudDemoActivity demonstrates Unit 7 SQLite Database CRUD operations:
- * Inserting, Reading, Updating, and Deleting records with long-press support.
+ * Inserting, Reading, Updating, and Deleting records with long-press support and confirmation modals.
  */
 public class SQLiteCrudDemoActivity extends AppCompatActivity {
 
@@ -119,9 +119,7 @@ public class SQLiteCrudDemoActivity extends AppCompatActivity {
             ExpenseAdapter adapter = new ExpenseAdapter(list);
             
             // Handle long-click on item for Edit / Delete (CRUD)
-            adapter.setOnItemLongClickListener((item, position) -> {
-                showEditDeleteOptionsDialog(item);
-            });
+            adapter.setOnItemLongClickListener((item, position) -> showEditDeleteOptionsDialog(item));
 
             recyclerViewSqlite.setAdapter(adapter);
         }
@@ -138,36 +136,54 @@ public class SQLiteCrudDemoActivity extends AppCompatActivity {
                     if (which == 0) {
                         showEditDialog(item);
                     } else if (which == 1) {
-                        deleteRecordFromDb(item.getId());
+                        showDeleteConfirmationDialog(item);
                     }
                 })
                 .show();
     }
 
     /**
-     * UPDATE operation: Shows dialog to edit existing expense record.
+     * Displays a confirmation modal before deleting a record from SQLite.
+     */
+    private void showDeleteConfirmationDialog(ExpenseItem item) {
+        new AlertDialog.Builder(this)
+                .setTitle("Confirm Deletion")
+                .setMessage("Are you sure you want to delete \"" + item.getTitle() + "\" ($" + item.getAmount() + ")?")
+                .setPositiveButton("Delete", (dialog, which) -> deleteRecordFromDb(item.getId()))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    /**
+     * UPDATE operation: Shows dialog to edit existing expense title and amount.
      */
     private void showEditDialog(ExpenseItem item) {
         LayoutInflater inflater = LayoutInflater.from(this);
-        View dialogView = inflater.inflate(R.layout.dialog_custom_expense, null);
-        EditText etInput = dialogView.findViewById(R.id.etCustomDialogInput);
-        etInput.setText(item.getTitle());
-        etInput.setHint("Update title");
+        View dialogView = inflater.inflate(R.layout.dialog_edit_expense, null);
+        EditText etTitle = dialogView.findViewById(R.id.etEditTitle);
+        EditText etAmount = dialogView.findViewById(R.id.etEditAmount);
+
+        etTitle.setText(item.getTitle());
+        etAmount.setText(item.getAmount());
 
         new AlertDialog.Builder(this)
                 .setTitle("Edit Expense")
                 .setView(dialogView)
                 .setPositiveButton("Update", (dialog, which) -> {
-                    String newTitle = etInput.getText().toString().trim();
-                    if (!newTitle.isEmpty()) {
+                    String newTitle = etTitle.getText().toString().trim();
+                    String newAmountStr = etAmount.getText().toString().trim();
+
+                    if (!newTitle.isEmpty() && !newAmountStr.isEmpty()) {
                         try {
-                            double amount = Double.parseDouble(item.getAmount());
-                            dbHelper.updateExpense(item.getId(), newTitle, amount, item.getCategory());
+                            double newAmount = Double.parseDouble(newAmountStr);
+                            dbHelper.updateExpense(item.getId(), newTitle, newAmount, item.getCategory());
                             Toast.makeText(this, "Record updated successfully!", Toast.LENGTH_SHORT).show();
                             loadExpensesFromDb();
                         } catch (NumberFormatException e) {
-                            Toast.makeText(this, "Invalid amount", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, "Invalid amount format", Toast.LENGTH_SHORT).show();
                         }
+                    } else {
+                        Toast.makeText(this, "Fields cannot be empty", Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton("Cancel", null)
