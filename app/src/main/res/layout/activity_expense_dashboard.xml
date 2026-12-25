@@ -24,7 +24,7 @@
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
 
-        <!-- Summary Banner Card -->
+        <!-- Summary Banner Card (Synced with SQLite Database) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,15 +41,16 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total Monthly Expense"
+                    android:text="Total Recorded Expenses"
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:alpha="0.8"
                     android:layout_marginBottom="4dp" />
                 <TextView
+                    android:id="@+id/tvDashboardTotalSpent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="$1,250.00"
+                    android:text="$0.00"
                     android:textColor="@color/white"
                     android:textSize="32sp"
                     android:textStyle="bold"
@@ -57,9 +58,10 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Budget Remaining: $1,750.00 / $3,000.00"
+                    android:text="💡 Hint: Expenses added via Add Form sync here automatically."
                     android:textColor="@color/white"
-                    android:textSize="13sp" />
+                    android:textSize="12sp"
+                    android:alpha="0.9" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -110,7 +112,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Feature 2: Expense List & Table -->
+        <!-- Feature 2: Expense List & Table (SQLite CRUD) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -134,7 +136,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="📋 Expense List &amp; Table (Lab 8)"
+                        android:text="📋 Expense List &amp; SQLite CRUD"
                         android:textColor="@color/accent_teal"
                         android:textSize="16sp"
                         android:textStyle="bold"
@@ -142,7 +144,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="View all recorded expenses in dynamic RecyclerView &amp; tabular layout."
+                        android:text="View, Edit, and Delete all recorded expenses from database."
                         android:textColor="@color/text_muted"
                         android:textSize="13sp" />
                 </LinearLayout>

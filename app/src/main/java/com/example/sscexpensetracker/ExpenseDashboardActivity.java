@@ -1,16 +1,21 @@
 package com.example.sscexpensetracker;
 
 import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
+
 /**
  * ExpenseDashboardActivity serves as the full scaffold dashboard for the Expense Tracker app.
+ * Automatically syncs total summary from SQLite database on resume.
  */
 public class ExpenseDashboardActivity extends AppCompatActivity {
 
@@ -36,11 +41,11 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 });
             }
 
-            // 2. View List / Table Action -> Opens RecyclerViewDemoActivity (Unit 6)
+            // 2. View List / Table Action -> Opens SQLiteCrudDemoActivity (Unit 7 CRUD List)
             Button btnViewListAction = findViewById(R.id.btnViewListAction);
             if (btnViewListAction != null) {
                 btnViewListAction.setOnClickListener(v -> {
-                    Intent intent = new Intent(ExpenseDashboardActivity.this, RecyclerViewDemoActivity.class);
+                    Intent intent = new Intent(ExpenseDashboardActivity.this, SQLiteCrudDemoActivity.class);
                     startActivity(intent);
                 });
             }
@@ -71,6 +76,37 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
 
         } catch (Exception e) {
             Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateDashboardSummary();
+    }
+
+    /**
+     * Calculates total spent from SQLite database and updates dashboard banner.
+     */
+    private void updateDashboardSummary() {
+        try {
+            ExpenseDBHelper dbHelper = new ExpenseDBHelper(this);
+            Cursor cursor = dbHelper.getAllExpenses();
+            double totalSpent = 0.0;
+            if (cursor != null) {
+                while (cursor.moveToNext()) {
+                    double amount = cursor.getDouble(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_AMOUNT));
+                    totalSpent += amount;
+                }
+                cursor.close();
+            }
+
+            TextView tvTotalSpent = findViewById(R.id.tvDashboardTotalSpent);
+            if (tvTotalSpent != null) {
+                tvTotalSpent.setText(String.format(Locale.getDefault(), "$%.2f", totalSpent));
+            }
+        } catch (Exception e) {
+            // Fallback
         }
     }
 
