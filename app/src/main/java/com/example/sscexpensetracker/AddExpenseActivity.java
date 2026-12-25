@@ -1,5 +1,6 @@
 package com.example.sscexpensetracker;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.MenuItem;
@@ -16,10 +17,13 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 /**
  * AddExpenseActivity manages the enhanced expense form.
- * Demonstrates confirmation popup modal (AlertDialog) before saving,
- * and displaying the reusable CustomNotificationFragment banner upon success.
+ * Saves record to SQLite DB and redirects back to ExpenseDashboardActivity.
  */
 public class AddExpenseActivity extends AppCompatActivity {
 
@@ -73,10 +77,6 @@ public class AddExpenseActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Validates input fields and shows a confirmation popup modal (AlertDialog)
-     * before finalizing saving.
-     */
     private void validateAndShowConfirmation() {
         String title = etExpenseTitle.getText().toString().trim();
         String amountStr = etExpenseAmount.getText().toString().trim();
@@ -107,7 +107,6 @@ public class AddExpenseActivity extends AppCompatActivity {
 
             boolean isRecurring = cbRecurring != null && cbRecurring.isChecked();
 
-            // Show Confirmation Popup Modal (AlertDialog)
             showConfirmationModal(title, amount, category, paymentMethod, isRecurring);
 
         } catch (NumberFormatException e) {
@@ -115,9 +114,6 @@ public class AddExpenseActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Displays a confirmation dialog showing user-entered data before saving.
-     */
     private void showConfirmationModal(String title, double amount, String category, String paymentMethod, boolean isRecurring) {
         String message = "Title: " + title + "\n" +
                 "Amount: $" + amount + "\n" +
@@ -128,34 +124,30 @@ public class AddExpenseActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle("Confirm Expense Entry")
                 .setMessage(message)
-                .setPositiveButton("Confirm & Save", (dialog, which) -> {
-                    saveExpenseAndShowNotification(title, amount);
-                })
+                .setPositiveButton("Confirm & Save", (dialog, which) -> saveExpenseAndRedirect(title, amount, category))
                 .setNegativeButton("Edit", null)
                 .show();
     }
 
     /**
-     * Finalizes saving and displays the reusable CustomNotificationFragment banner.
+     * Saves to SQLite database and redirects back to ExpenseDashboardActivity.
      */
-    private void saveExpenseAndShowNotification(String title, double amount) {
-        // Display Custom Notification Fragment Banner
-        CustomNotificationFragment notificationFragment = new CustomNotificationFragment();
-        notificationFragment.setNotificationContent(
-                "Success! Expense Saved",
-                "Successfully added \"" + title + "\" ($" + amount + ")"
-        );
+    private void saveExpenseAndRedirect(String title, double amount, String category) {
+        ExpenseDBHelper dbHelper = new ExpenseDBHelper(this);
+        String currentDate = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+        long result = dbHelper.insertExpense(title, amount, category, currentDate);
 
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.notificationContainer, notificationFragment)
-                .commit();
+        if (result != -1) {
+            Toast.makeText(this, "Expense saved successfully!", Toast.LENGTH_SHORT).show();
 
-        // Reset form fields
-        etExpenseTitle.setText("");
-        etExpenseAmount.setText("");
-        spinnerCategory.setSelection(0);
-        if (rgPaymentMethod != null) rgPaymentMethod.check(R.id.rbCash);
-        if (cbRecurring != null) cbRecurring.setChecked(false);
+            // Redirect back to ExpenseDashboardActivity
+            Intent intent = new Intent(AddExpenseActivity.this, ExpenseDashboardActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        } else {
+            Toast.makeText(this, "Error saving to database", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override

@@ -28,7 +28,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
+            android:layout_marginBottom="16dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
             app:cardBackgroundColor="@color/primary_green"
@@ -54,251 +54,55 @@
                     android:textColor="@color/white"
                     android:textSize="32sp"
                     android:textStyle="bold"
-                    android:layout_marginBottom="12dp" />
+                    android:layout_marginBottom="8dp" />
                 <TextView
+                    android:id="@+id/tvCategoryBreakdown"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="💡 Hint: Expenses added via Add Form sync here automatically."
+                    android:text="Category Breakdown: Loading..."
                     android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:alpha="0.9" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Feature 1: Add Expense -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Action Row (Add Expense Button) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddExpenseAction"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeColor="@color/primary_green"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="➕ Add New Expense"
-                        android:textColor="@color/accent_teal"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Input title, amount, category, payment type, and save."
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAddExpenseAction"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Open"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:layout_height="52dp"
+            android:text="➕ Add New Expense"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/accent_teal"
+            android:layout_marginBottom="20dp" />
 
-        <!-- Feature 2: Expense List & Table (SQLite CRUD) -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
+        <!-- Section Header: Recent Expenses with Long-Press CRUD -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeColor="@color/primary_green"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="📋 Expense List &amp; SQLite CRUD"
-                        android:textColor="@color/accent_teal"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="View, Edit, and Delete all recorded expenses from database."
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnViewListAction"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="View"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:text="📋 Expense List (Long-press to Edit/Delete)"
+            android:textColor="@color/primary_green_dark"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
 
-        <!-- Feature 3: Filters (Week / Month / Category) -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeColor="@color/primary_green"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="🔍 Filter by Week, Month &amp; Category"
-                        android:textColor="@color/accent_teal"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Sort and filter expenses by date range and spending category."
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnFilterAction"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Filter"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:text="💡 Hint: Long-press any item below to manage record."
+            android:textColor="@color/accent_teal"
+            android:textSize="12sp"
+            android:textStyle="italic"
+            android:layout_marginBottom="12dp" />
 
-        <!-- Feature 4: View on Map -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- RecyclerView for Live Dashboard Expenses -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewDashboardExpenses"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeColor="@color/primary_green"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="🗺️ View Expenses on Map (Lab 10)"
-                        android:textColor="@color/accent_teal"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Geotagged expense locations displayed on Google Maps."
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnMapAction"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Map"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Feature 5: Export Data -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="3dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:strokeColor="@color/primary_green"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="📤 Export Expense Data"
-                        android:textColor="@color/accent_teal"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Export monthly spending records to CSV or PDF."
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnExportAction"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:text="Export"
-                    android:textSize="12sp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/primary_green" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:layout_height="300dp"
+            android:layout_marginBottom="20dp" />
 
     </LinearLayout>
 </ScrollView>
