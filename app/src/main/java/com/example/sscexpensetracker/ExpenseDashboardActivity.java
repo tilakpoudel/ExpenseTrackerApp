@@ -75,9 +75,41 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 });
             }
 
-            // Setup Filter Click Listeners
-            setupFilterListeners();
+            // View List Action -> Opens SQLiteCrudDemoActivity
+            Button btnViewListAction = findViewById(R.id.btnViewListAction);
+            if (btnViewListAction != null) {
+                btnViewListAction.setOnClickListener(v -> {
+                    Intent intent = new Intent(ExpenseDashboardActivity.this, SQLiteCrudDemoActivity.class);
+                    startActivity(intent);
+                });
+            }
 
+            // Map Action -> Opens GoogleMapsDemoActivity (Unit 7 Maps)
+            Button btnMapAction = findViewById(R.id.btnMapAction);
+            if (btnMapAction != null) {
+                btnMapAction.setOnClickListener(v -> {
+                    Intent intent = new Intent(ExpenseDashboardActivity.this, GoogleMapsDemoActivity.class);
+                    startActivity(intent);
+                });
+            }
+
+            // Filter Action
+            Button btnFilterAction = findViewById(R.id.btnFilterAction);
+            if (btnFilterAction != null) {
+                btnFilterAction.setOnClickListener(v -> {
+                    Toast.makeText(this, "Lab 6/7 Scaffold: Week/Month/Category filtering.", Toast.LENGTH_SHORT).show();
+                });
+            }
+
+            // Export Action
+            Button btnExportAction = findViewById(R.id.btnExportAction);
+            if (btnExportAction != null) {
+                btnExportAction.setOnClickListener(v -> {
+                    Toast.makeText(this, "Lab 9 Scaffold: Export to CSV/PDF from SQLite database.", Toast.LENGTH_SHORT).show();
+                });
+            }
+
+            setupFilterListeners();
             loadDashboardData();
 
         } catch (Exception e) {
@@ -101,11 +133,7 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
 
     private void applyCategoryFilter(String category, Button clickedButton) {
         selectedCategoryFilter = category;
-        
-        // Highlight active filter button
         highlightActiveButton(clickedButton);
-
-        // Reload data with filter
         loadDashboardData();
     }
 
@@ -121,12 +149,8 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Loads expenses from SQLite, applies category filter, updates summary and RecyclerView.
-     */
     private void loadDashboardData() {
         try {
-            List<ExpenseItem> allList = new ArrayList<>();
             List<ExpenseItem> filteredList = new ArrayList<>();
             Map<String, Double> categoryMap = new HashMap<>();
             double totalSpent = 0.0;
@@ -141,14 +165,11 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                     String date = cursor.getString(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_DATE));
 
                     ExpenseItem item = new ExpenseItem(id, title, String.valueOf(amount), category, date);
-                    allList.add(item);
                     totalSpent += amount;
 
-                    // Accumulate category totals
                     double currentCatTotal = categoryMap.getOrDefault(category, 0.0);
                     categoryMap.put(category, currentCatTotal + amount);
 
-                    // Apply filter
                     if (selectedCategoryFilter.equals("All") || category.equalsIgnoreCase(selectedCategoryFilter)) {
                         filteredList.add(item);
                     }
@@ -156,12 +177,10 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 cursor.close();
             }
 
-            // Update Total Spent
             if (tvDashboardTotalSpent != null) {
                 tvDashboardTotalSpent.setText(String.format(Locale.getDefault(), "$%.2f", totalSpent));
             }
 
-            // Update Category Breakdown Text
             if (tvCategoryBreakdown != null) {
                 if (categoryMap.isEmpty()) {
                     tvCategoryBreakdown.setText("Category Breakdown: No expenses recorded yet.");
@@ -174,7 +193,6 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 }
             }
 
-            // Populate RecyclerView with filtered list and long-press CRUD support
             if (recyclerViewDashboardExpenses != null) {
                 ExpenseAdapter adapter = new ExpenseAdapter(filteredList);
                 adapter.setOnItemLongClickListener((item, position) -> showEditDeleteOptionsDialog(item));
