@@ -21,6 +21,16 @@
             android:textColor="@color/primary_green_dark"
             android:textSize="22sp"
             android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Instructional Hint Banner -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💡 Hint: Long-press any expense record below to Edit or Delete it."
+            android:textColor="@color/accent_teal"
+            android:textSize="13sp"
+            android:textStyle="italic"
             android:layout_marginBottom="16dp" />
 
         <!-- Input Form Card -->

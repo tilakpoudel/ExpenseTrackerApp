@@ -11,12 +11,21 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 /**
- * ExpenseAdapter connects list data (ExpenseItem) to the RecyclerView (Unit 6).
- * Implements ViewHolder pattern for efficient view reuse.
+ * ExpenseAdapter connects list data (ExpenseItem) to the RecyclerView (Unit 6 & 7).
+ * Implements ViewHolder pattern and supports item long-click listeners for Edit/Delete.
  */
 public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseViewHolder> {
 
     private final List<ExpenseItem> expenseList;
+    private OnItemLongClickListener longClickListener;
+
+    public interface OnItemLongClickListener {
+        void onItemLongClick(ExpenseItem item, int position);
+    }
+
+    public void setOnItemLongClickListener(OnItemLongClickListener listener) {
+        this.longClickListener = listener;
+    }
 
     public ExpenseAdapter(List<ExpenseItem> expenseList) {
         this.expenseList = expenseList;
@@ -25,18 +34,25 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
     @NonNull
     @Override
     public ExpenseViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Inflate item_expense_row.xml for each row item
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_expense_row, parent, false);
         return new ExpenseViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ExpenseViewHolder holder, int position) {
-        // Bind data from ExpenseItem to ViewHolder UI widgets
         ExpenseItem item = expenseList.get(position);
         holder.tvTitle.setText(item.getTitle());
         holder.tvCategory.setText(item.getCategory() + " • " + item.getDate());
         holder.tvAmount.setText("-$" + item.getAmount());
+
+        // Set long-click listener on the root card view
+        holder.itemView.setOnLongClickListener(v -> {
+            if (longClickListener != null) {
+                longClickListener.onItemLongClick(item, position);
+                return true;
+            }
+            return false;
+        });
     }
 
     @Override
@@ -44,9 +60,6 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
         return expenseList != null ? expenseList.size() : 0;
     }
 
-    /**
-     * ViewHolder caches view references to avoid expensive findViewById calls during scrolling.
-     */
     public static class ExpenseViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle, tvCategory, tvAmount;
 

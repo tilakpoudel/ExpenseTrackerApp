@@ -64,6 +64,18 @@ public class ExpenseDBHelper extends SQLiteOpenHelper {
     }
 
     /**
+     * UPDATE operation: Modifies an existing expense record by ID.
+     */
+    public int updateExpense(long id, String title, double amount, String category) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_TITLE, title);
+        values.put(COLUMN_AMOUNT, amount);
+        values.put(COLUMN_CATEGORY, category);
+        return db.update(TABLE_NAME, values, COLUMN_ID + " = ?", new String[]{String.valueOf(id)});
+    }
+
+    /**
      * DELETE operation: Remove an expense record by ID.
      */
     public int deleteExpense(long id) {

@@ -3,12 +3,15 @@ package com.example.sscexpensetracker;
 import android.database.Cursor;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,14 +24,13 @@ import java.util.Locale;
 
 /**
  * SQLiteCrudDemoActivity demonstrates Unit 7 SQLite Database CRUD operations:
- * Inserting records, reading via Cursor, and displaying them in a RecyclerView.
+ * Inserting, Reading, Updating, and Deleting records with long-press support.
  */
 public class SQLiteCrudDemoActivity extends AppCompatActivity {
 
     private ExpenseDBHelper dbHelper;
     private EditText etSqliteTitle, etSqliteAmount;
     private RecyclerView recyclerViewSqlite;
-    private ExpenseAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,7 +67,7 @@ public class SQLiteCrudDemoActivity extends AppCompatActivity {
     }
 
     /**
-     * INSERT operation: Saves a new record into SQLite database.
+     * CREATE operation: Saves a new record into SQLite database.
      */
     private void insertRecordToDb() {
         String title = etSqliteTitle.getText().toString().trim();
@@ -102,19 +104,86 @@ public class SQLiteCrudDemoActivity extends AppCompatActivity {
         Cursor cursor = dbHelper.getAllExpenses();
         if (cursor != null) {
             while (cursor.moveToNext()) {
+                long id = cursor.getLong(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_ID));
                 String title = cursor.getString(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_TITLE));
                 double amount = cursor.getDouble(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_AMOUNT));
                 String category = cursor.getString(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_CATEGORY));
                 String date = cursor.getString(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_DATE));
 
-                list.add(new ExpenseItem(title, String.valueOf(amount), category, date));
+                list.add(new ExpenseItem(id, title, String.valueOf(amount), category, date));
             }
             cursor.close();
         }
 
         if (recyclerViewSqlite != null) {
-            adapter = new ExpenseAdapter(list);
+            ExpenseAdapter adapter = new ExpenseAdapter(list);
+            
+            // Handle long-click on item for Edit / Delete (CRUD)
+            adapter.setOnItemLongClickListener((item, position) -> {
+                showEditDeleteOptionsDialog(item);
+            });
+
             recyclerViewSqlite.setAdapter(adapter);
+        }
+    }
+
+    /**
+     * Displays a dialog on long-click offering Edit or Delete options.
+     */
+    private void showEditDeleteOptionsDialog(ExpenseItem item) {
+        String[] options = {"Edit Record", "Delete Record"};
+        new AlertDialog.Builder(this)
+                .setTitle("Manage: " + item.getTitle())
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        showEditDialog(item);
+                    } else if (which == 1) {
+                        deleteRecordFromDb(item.getId());
+                    }
+                })
+                .show();
+    }
+
+    /**
+     * UPDATE operation: Shows dialog to edit existing expense record.
+     */
+    private void showEditDialog(ExpenseItem item) {
+        LayoutInflater inflater = LayoutInflater.from(this);
+        View dialogView = inflater.inflate(R.layout.dialog_custom_expense, null);
+        EditText etInput = dialogView.findViewById(R.id.etCustomDialogInput);
+        etInput.setText(item.getTitle());
+        etInput.setHint("Update title");
+
+        new AlertDialog.Builder(this)
+                .setTitle("Edit Expense")
+                .setView(dialogView)
+                .setPositiveButton("Update", (dialog, which) -> {
+                    String newTitle = etInput.getText().toString().trim();
+                    if (!newTitle.isEmpty()) {
+                        try {
+                            double amount = Double.parseDouble(item.getAmount());
+                            dbHelper.updateExpense(item.getId(), newTitle, amount, item.getCategory());
+                            Toast.makeText(this, "Record updated successfully!", Toast.LENGTH_SHORT).show();
+                            loadExpensesFromDb();
+                        } catch (NumberFormatException e) {
+                            Toast.makeText(this, "Invalid amount", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    /**
+     * DELETE operation: Removes record from SQLite database.
+     */
+    private void deleteRecordFromDb(long id) {
+        int rows = dbHelper.deleteExpense(id);
+        if (rows > 0) {
+            Toast.makeText(this, "Record deleted successfully!", Toast.LENGTH_SHORT).show();
+            loadExpensesFromDb();
+        } else {
+            Toast.makeText(this, "Error deleting record", Toast.LENGTH_SHORT).show();
         }
     }
 
