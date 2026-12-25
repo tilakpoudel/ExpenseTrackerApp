@@ -95,11 +95,18 @@ public class LabWorks extends AppCompatActivity {
                         "Hint 1: Extend RecyclerView.Adapter<ViewHolder>.\nHint 2: Always set a LayoutManager on your RecyclerView."));
             }
 
-            // Unit 7 CTA: SQLite & API Demo
+            // Unit 7 CTA: SQLite CRUD Demo
             Button btnOpenUnit7 = findViewById(R.id.btnOpenUnit7);
             if (btnOpenUnit7 != null) {
                 btnOpenUnit7.setOnClickListener(v -> startActivity(new Intent(this, SQLiteCrudDemoActivity.class)));
             }
+
+            // Unit 7 CTA: API & JSON Demo
+            Button btnOpenApiDemo = findViewById(R.id.btnOpenApiDemo);
+            if (btnOpenApiDemo != null) {
+                btnOpenApiDemo.setOnClickListener(v -> startActivity(new Intent(this, ApiCrudDemoActivity.class)));
+            }
+
             Button btnPracticeUnit7 = findViewById(R.id.btnPracticeUnit7);
             if (btnPracticeUnit7 != null) {
                 btnPracticeUnit7.setOnClickListener(v -> openPractice("Unit 7: Database, API & Publishing",

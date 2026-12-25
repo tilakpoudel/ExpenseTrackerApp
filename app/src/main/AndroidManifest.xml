@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Required for REST API Integration (Unit 7 / Lab 10) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -90,6 +93,13 @@
             android:exported="false"
             android:parentActivityName=".LabWorks"
             android:label="SQLite Database CRUD Demo" />
+
+        <!-- Unit 7: REST API & JSON CRUD Demo Activity -->
+        <activity
+            android:name=".ApiCrudDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="REST API &amp; JSON CRUD Demo" />
 
         <!-- Practice Task & Hints Activity -->
         <activity

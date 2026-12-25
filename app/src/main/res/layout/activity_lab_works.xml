@@ -364,20 +364,30 @@
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
-                        android:text="SQLite &amp; API Demo"
-                        android:textSize="13sp"
+                        android:text="SQLite CRUD"
+                        android:textSize="11sp"
                         app:cornerRadius="8dp"
                         app:backgroundTint="@color/primary_green"
-                        android:layout_marginEnd="8dp" />
+                        android:layout_marginEnd="4dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenApiDemo"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="API &amp; JSON"
+                        android:textSize="11sp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/accent_teal"
+                        android:layout_marginEnd="4dp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnPracticeUnit7"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
-                        android:text="Practice Task"
-                        android:textSize="13sp"
+                        android:text="Task"
+                        android:textSize="11sp"
                         app:cornerRadius="8dp"
-                        app:backgroundTint="@color/accent_teal" />
+                        app:backgroundTint="@color/primary_green_dark" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
