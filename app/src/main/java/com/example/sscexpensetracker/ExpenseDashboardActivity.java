@@ -25,13 +25,17 @@ import java.util.Map;
 
 /**
  * ExpenseDashboardActivity displays the full live dashboard with summary,
- * category breakdown, live expense list, and long-press CRUD (Edit/Delete with confirmation).
+ * category breakdown, category filters, live expense list, and long-press CRUD.
  */
 public class ExpenseDashboardActivity extends AppCompatActivity {
 
     private ExpenseDBHelper dbHelper;
     private RecyclerView recyclerViewDashboardExpenses;
     private TextView tvDashboardTotalSpent, tvCategoryBreakdown;
+    private String selectedCategoryFilter = "All";
+
+    // Filter Buttons
+    private Button btnFilterAll, btnFilterFood, btnFilterTransport, btnFilterUtilities, btnFilterShopping;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +56,12 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
             tvCategoryBreakdown = findViewById(R.id.tvCategoryBreakdown);
             recyclerViewDashboardExpenses = findViewById(R.id.recyclerViewDashboardExpenses);
 
+            btnFilterAll = findViewById(R.id.btnFilterAll);
+            btnFilterFood = findViewById(R.id.btnFilterFood);
+            btnFilterTransport = findViewById(R.id.btnFilterTransport);
+            btnFilterUtilities = findViewById(R.id.btnFilterUtilities);
+            btnFilterShopping = findViewById(R.id.btnFilterShopping);
+
             if (recyclerViewDashboardExpenses != null) {
                 recyclerViewDashboardExpenses.setLayoutManager(new LinearLayoutManager(this));
             }
@@ -64,6 +74,9 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                     startActivity(intent);
                 });
             }
+
+            // Setup Filter Click Listeners
+            setupFilterListeners();
 
             loadDashboardData();
 
@@ -78,12 +91,43 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
         loadDashboardData();
     }
 
+    private void setupFilterListeners() {
+        if (btnFilterAll != null) btnFilterAll.setOnClickListener(v -> applyCategoryFilter("All", btnFilterAll));
+        if (btnFilterFood != null) btnFilterFood.setOnClickListener(v -> applyCategoryFilter("Food & Dining", btnFilterFood));
+        if (btnFilterTransport != null) btnFilterTransport.setOnClickListener(v -> applyCategoryFilter("Transportation", btnFilterTransport));
+        if (btnFilterUtilities != null) btnFilterUtilities.setOnClickListener(v -> applyCategoryFilter("Utilities & Bills", btnFilterUtilities));
+        if (btnFilterShopping != null) btnFilterShopping.setOnClickListener(v -> applyCategoryFilter("Shopping", btnFilterShopping));
+    }
+
+    private void applyCategoryFilter(String category, Button clickedButton) {
+        selectedCategoryFilter = category;
+        
+        // Highlight active filter button
+        highlightActiveButton(clickedButton);
+
+        // Reload data with filter
+        loadDashboardData();
+    }
+
+    private void highlightActiveButton(Button active) {
+        Button[] allButtons = {btnFilterAll, btnFilterFood, btnFilterTransport, btnFilterUtilities, btnFilterShopping};
+        for (Button btn : allButtons) {
+            if (btn != null) {
+                btn.setBackgroundColor(getResources().getColor(android.R.color.darker_gray));
+            }
+        }
+        if (active != null) {
+            active.setBackgroundColor(getResources().getColor(R.color.primary_green));
+        }
+    }
+
     /**
-     * Loads expenses from SQLite, updates summary, category breakdown, and RecyclerView.
+     * Loads expenses from SQLite, applies category filter, updates summary and RecyclerView.
      */
     private void loadDashboardData() {
         try {
-            List<ExpenseItem> list = new ArrayList<>();
+            List<ExpenseItem> allList = new ArrayList<>();
+            List<ExpenseItem> filteredList = new ArrayList<>();
             Map<String, Double> categoryMap = new HashMap<>();
             double totalSpent = 0.0;
 
@@ -96,12 +140,18 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                     String category = cursor.getString(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_CATEGORY));
                     String date = cursor.getString(cursor.getColumnIndexOrThrow(ExpenseDBHelper.COLUMN_DATE));
 
-                    list.add(new ExpenseItem(id, title, String.valueOf(amount), category, date));
+                    ExpenseItem item = new ExpenseItem(id, title, String.valueOf(amount), category, date);
+                    allList.add(item);
                     totalSpent += amount;
 
                     // Accumulate category totals
-                    double currentCatTotal = categoryMap.containsKey(category) ? categoryMap.get(category) : 0.0;
+                    double currentCatTotal = categoryMap.getOrDefault(category, 0.0);
                     categoryMap.put(category, currentCatTotal + amount);
+
+                    // Apply filter
+                    if (selectedCategoryFilter.equals("All") || category.equalsIgnoreCase(selectedCategoryFilter)) {
+                        filteredList.add(item);
+                    }
                 }
                 cursor.close();
             }
@@ -124,9 +174,9 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 }
             }
 
-            // Populate RecyclerView with long-press CRUD support
+            // Populate RecyclerView with filtered list and long-press CRUD support
             if (recyclerViewDashboardExpenses != null) {
-                ExpenseAdapter adapter = new ExpenseAdapter(list);
+                ExpenseAdapter adapter = new ExpenseAdapter(filteredList);
                 adapter.setOnItemLongClickListener((item, position) -> showEditDeleteOptionsDialog(item));
                 recyclerViewDashboardExpenses.setAdapter(adapter);
             }
@@ -136,9 +186,6 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Displays options dialog on long-click for Edit or Delete.
-     */
     private void showEditDeleteOptionsDialog(ExpenseItem item) {
         String[] options = {"Edit Record", "Delete Record"};
         new AlertDialog.Builder(this)
@@ -153,9 +200,6 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 .show();
     }
 
-    /**
-     * Displays a confirmation modal before deleting an expense record.
-     */
     private void showDeleteConfirmationDialog(ExpenseItem item) {
         new AlertDialog.Builder(this)
                 .setTitle("Confirm Deletion")
@@ -165,9 +209,6 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
                 .show();
     }
 
-    /**
-     * DELETE operation: Removes record from SQLite.
-     */
     private void deleteRecordFromDb(long id) {
         int rows = dbHelper.deleteExpense(id);
         if (rows > 0) {
@@ -178,9 +219,6 @@ public class ExpenseDashboardActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * UPDATE operation: Shows dialog to edit title and amount.
-     */
     private void showEditDialog(ExpenseItem item) {
         LayoutInflater inflater = LayoutInflater.from(this);
         View dialogView = inflater.inflate(R.layout.dialog_edit_expense, null);

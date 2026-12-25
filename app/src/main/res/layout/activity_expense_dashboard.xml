@@ -28,7 +28,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="20dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
             app:cardBackgroundColor="@color/primary_green"
@@ -76,22 +76,90 @@
             android:textStyle="bold"
             app:cornerRadius="12dp"
             app:backgroundTint="@color/accent_teal"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="16dp" />
 
         <!-- Section Header: Recent Expenses with Long-Press CRUD -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📋 Expense List (Long-press to Edit/Delete)"
+            android:text="📋 Expense List &amp; Category Filters"
             android:textColor="@color/primary_green_dark"
             android:textSize="18sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
+        <!-- Category Filter Buttons Horizontal Scroll -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="12dp">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterAll"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="All"
+                    android:textSize="12sp"
+                    app:cornerRadius="18dp"
+                    app:backgroundTint="@color/primary_green"
+                    android:layout_marginRight="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterFood"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Food &amp; Dining"
+                    android:textSize="12sp"
+                    app:cornerRadius="18dp"
+                    app:backgroundTint="@color/text_muted"
+                    android:layout_marginRight="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterTransport"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Transportation"
+                    android:textSize="12sp"
+                    app:cornerRadius="18dp"
+                    app:backgroundTint="@color/text_muted"
+                    android:layout_marginRight="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterUtilities"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Utilities &amp; Bills"
+                    android:textSize="12sp"
+                    app:cornerRadius="18dp"
+                    app:backgroundTint="@color/text_muted"
+                    android:layout_marginRight="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilterShopping"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Shopping"
+                    android:textSize="12sp"
+                    app:cornerRadius="18dp"
+                    app:backgroundTint="@color/text_muted" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="💡 Hint: Long-press any item below to manage record."
+            android:text="💡 Hint: Long-press any item below to Edit or Delete."
             android:textColor="@color/accent_teal"
             android:textSize="12sp"
             android:textStyle="italic"
@@ -101,7 +169,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewDashboardExpenses"
             android:layout_width="match_parent"
-            android:layout_height="300dp"
+            android:layout_height="280dp"
             android:layout_marginBottom="20dp" />
 
     </LinearLayout>
