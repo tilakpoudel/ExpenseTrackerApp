@@ -84,6 +84,13 @@
             android:parentActivityName=".LabWorks"
             android:label="RecyclerView List Demo" />
 
+        <!-- Unit 7: SQLite CRUD Demo Activity -->
+        <activity
+            android:name=".SQLiteCrudDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".LabWorks"
+            android:label="SQLite Database CRUD Demo" />
+
         <!-- Practice Task & Hints Activity -->
         <activity
             android:name=".PracticeTaskActivity"
